@@ -1,49 +1,94 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0d0f12;
+  --color-surface: #14171c;
+  --color-surface-elevated: #1a1e26;
+  --color-border-hairline: #252a34;
+  --color-border-strong: #343b49;
+  --color-ink-primary: #f2f4f7;
+  --color-ink-secondary: #a1aab8;
+  --color-ink-muted: #727c8e;
+  --color-pink-core: #e11d74;
+  --color-pink-bright: #f43f8e;
+  --color-pink-dim: #4c112c;
+}
+
 @layer base {
-  :root {
-    --font-display: 'Outfit', system-ui, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  html {
+    color-scheme: dark;
+    background-color: #0d0f12;
+    color: #f2f4f7;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    font-family: var(--font-sans);
-    background-color: #0B0F17;
-    color: #F1F5F9;
+    min-height: 100dvh;
+    background-color: #0d0f12;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .font-display {
+  h1,
+  h2,
+  h3,
+  .font-display {
     font-family: var(--font-display);
+    text-wrap: balance;
   }
 
-  .font-mono {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #e11d74;
   }
 }
 
-/* Safe area padding for standalone PWA mobile bottom bar */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area bottom padding for installed PWAs on iOS/Android */
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Custom subtle dark scrollbar */
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0F17;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232D3F;
+  background: #2a303c;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #3a4252;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

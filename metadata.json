@@ -1,6 +1,6 @@
 {
-  "name": "Aviator Radar Pro",
-  "description": "Buscador de rodadas e sinais do Aviator para qualquer casa de apostas com cálculos em tempo real baseados nas estratégias de velas, horários e padrões.",
+  "name": "RosaRadar",
+  "description": "Aplicativo PWA para registro e análise de padrões de velas rosas acima de 100x (1h, 2h, 12h e 24h) e minutagem em tempo real (5, 7 e 10 minutos), universal para qualquer casa.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
